@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armor Detail — HERO ARMORY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="nav scrolled">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-mark"></span> HERO ARMORY</a>
+      <div class="nav-actions">
+        <a href="../index.html#armors" class="btn btn-ghost">All Armors</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:7rem">
+    <div class="container" style="max-width:720px">
+      <p class="eyebrow" id="armor-eyebrow">Armor Profile</p>
+      <h1 class="display display-md" id="armor-name">Loading...</h1>
+      <p class="text-muted" id="armor-meta" style="margin:0.5rem 0 2rem"></p>
+      <div class="im-panel" id="armor-body"></div>
+      <div style="margin-top:2rem;display:flex;gap:0.75rem;flex-wrap:wrap">
+        <a href="../index.html#armors" class="btn btn-primary">Back to Archive</a>
+        <a href="iron-man.html" class="btn btn-ghost">Hall of Armor</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/storage.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const armor = (window.HERO_DB?.ARMORS || []).find(a => a.id === id);
+    if (armor) {
+      if (window.Storage) Storage.addRecent(id);
+      document.getElementById('armor-name').textContent = armor.designation;
+      document.getElementById('armor-eyebrow').textContent = armor.fullName;
+      document.getElementById('armor-meta').textContent = `${armor.universe} · ${armor.firstAppearance}`;
+      document.getElementById('armor-body').innerHTML = `
+        <div style="margin-bottom:1rem"><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">CATEGORY</span><br>${armor.category} / ${armor.generation}</div>
+        <div style="margin-bottom:1rem"><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">TECHNOLOGY</span><br>${armor.technology}</div>
+        <div style="margin-bottom:1rem"><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">WEAPONS</span><br>${(armor.weapons||[]).join(' · ')}</div>
+        <div style="margin-bottom:1rem"><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">ABILITIES</span><br>${(armor.abilities||[]).join(' · ')}</div>
+        <div style="margin-bottom:1rem"><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">SPECIAL</span><br>${(armor.specialFeatures||[]).join(' · ')}</div>
+        <div style="margin-bottom:1rem"><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">STRENGTHS</span><br>${(armor.strengths||[]).join(' · ')}</div>
+        <div style="margin-bottom:1rem"><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">LIMITATIONS</span><br>${(armor.weaknesses||[]).join(' · ')}</div>
+        <div><span class="text-gold" style="font-size:0.75rem;letter-spacing:0.12em">NOTES</span><br>${armor.facts||'—'}</div>
+      `;
+      document.title = armor.designation + ' — HERO ARMORY';
+    }
+  </script>
+</body>
+</html>
+EOF

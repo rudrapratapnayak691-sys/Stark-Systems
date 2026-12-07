@@ -1,0 +1,125 @@
+/* ============================================================
+   HERO ARMORY — Responsive
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(8, 8, 16, 0.97);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: grid;
+  }
+
+  .nav-actions .btn {
+    padding: 0.7rem 1.1rem;
+    font-size: 0.7rem;
+  }
+
+  .hero-content {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  .hero-glow-circle {
+    opacity: 0.5;
+    right: 50%;
+    transform: translate(50%, -50%);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .armor-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .char-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    justify-content: center;
+  }
+
+  .intro-strip .container {
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .stat-num {
+    font-size: 1.6rem;
+  }
+
+  .compare-inner {
+    flex-direction: column;
+  }
+
+  .compare-slots {
+    width: 100%;
+  }
+
+  .compare-slot {
+    max-width: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .armor-grid,
+  .char-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .display-xl {
+    font-size: 3rem;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+EOF

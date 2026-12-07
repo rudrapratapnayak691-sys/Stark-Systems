@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="HERO ARMORY — Every Hero. Every Suit. Every Universe. Cinematic superhero armor and character database." />
+  <meta name="theme-color" content="#080810" />
+  <title>HERO ARMORY — Every Hero. Every Suit. Every Universe.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <style>
+    /* Inline critical extras */
+    .suggest-box {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--charcoal);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 50;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .suggest-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1.1rem;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.2s;
+    }
+    .suggest-item:hover {
+      background: rgba(242, 11, 32, 0.12);
+      color: var(--red);
+    }
+    .suggest-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== LOADER ========== -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-emblem" aria-hidden="true"></div>
+      <div class="loader-text">INITIALIZING HERO ARMORY</div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+      <div class="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- ========== NAV ========== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"></span>
+        HERO ARMORY
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#iron-man">Iron Man</a>
+        <a href="#armors">Armors</a>
+        <a href="#heroes">Heroes</a>
+        <a href="pages/iron-man.html">Hall of Armor</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="random-hero">Random</button>
+        <a href="#armors" class="btn btn-primary">Explore</a>
+        <button class="nav-toggle" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero section-full" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="particles"></div>
+    <div class="hero-glow-circle"></div>
+
+    <div class="container hero-content">
+      <p class="eyebrow reveal">Stark-Class Database · Online</p>
+      <h1 class="display display-xl hero-title">
+        <span>HERO</span>
+        <span class="line-2">ARMORY</span>
+      </h1>
+      <p class="hero-sub">Every Hero. Every Suit. Every Universe.</p>
+      <div class="hero-cta">
+        <a href="#armors" class="btn btn-primary">Explore Database</a>
+        <a href="#iron-man" class="btn btn-gold">Discover Iron Man</a>
+        <button class="btn btn-ghost" id="open-scanner">Scan Armor</button>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ========== INTRO STATS ========== -->
+  <section class="intro-strip">
+    <div class="container">
+      <div class="stat">
+        <div class="stat-num" id="stat-armors">17+</div>
+        <div class="stat-label">Documented Armors</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Hero Profiles</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Major Universes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Possibilities</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IRON MAN FEATURE ========== -->
+  <section class="section ironman-feature" id="iron-man">
+    <div class="container">
+      <div class="im-header reveal">
+        <p class="eyebrow">Featured Protocol</p>
+        <h2 class="display display-lg">TONY STARK</h2>
+        <p class="text-muted" style="margin-top:0.75rem;letter-spacing:0.12em;text-transform:uppercase;font-size:0.9rem">
+          The Man Behind the Armor
+        </p>
+      </div>
+
+      <div class="im-visual reveal-scale">
+        <div class="im-rings"></div>
+        <div class="arc-reactor" title="Arc Reactor"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:2.5rem">
+        <div class="im-panel reveal">
+          <h3>ARC REACTOR</h3>
+          <p class="text-muted" style="font-size:0.9rem">
+            Clean energy core powering every generation of armor. From the original life-support unit to advanced nanotech housing.
+          </p>
+        </div>
+        <div class="im-panel reveal">
+          <h3>JARVIS PROTOCOL</h3>
+          <p class="text-muted" style="font-size:0.9rem">
+            AI-assisted systems for targeting, flight, diagnostics and autonomous armor control. Inspiration for the interface you are using.
+          </p>
+        </div>
+        <div class="im-panel reveal">
+          <h3>HALL OF ARMOR</h3>
+          <p class="text-muted" style="font-size:0.9rem">
+            From the cave-built Mark I to the final nanotech Mark LXXXV — a complete documented lineage of Stark combat systems.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align:center" class="reveal">
+        <a href="pages/iron-man.html" class="btn btn-gold">Enter Hall of Armor</a>
+        <button class="btn btn-ghost" id="open-scanner" style="margin-left:0.75rem" onclick="document.getElementById('open-scanner').click()">Launch Scanner</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ARMOR DATABASE ========== -->
+  <section class="section" id="armors">
+    <div class="container">
+      <div class="section-title reveal">
+        <p class="eyebrow">Database // Iron Man</p>
+        <h2 class="display display-md">THE COMPLETE ARMOR ARCHIVE</h2>
+        <p class="text-muted" style="margin-top:0.75rem;max-width:560px">
+          Searchable collection of documented MCU and related armors. Continuity is labeled. Specs stay high-level and non-invented.
+        </p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="armor-search" placeholder="Search armors, marks, categories..." autocomplete="off" />
+        </div>
+        <div class="filter-group">
+          <button class="chip active" data-filter-group="generation" data-filter="all">All</button>
+          <button class="chip" data-filter-group="generation" data-filter="Prototype">Prototype</button>
+          <button class="chip" data-filter-group="generation" data-filter="Classic">Classic</button>
+          <button class="chip" data-filter-group="generation" data-filter="Nanotech">Nanotech</button>
+          <button class="chip" data-filter-group="generation" data-filter="Specialist">Specialist</button>
+          <button class="chip" data-filter-group="generation" data-filter="Military">Military</button>
+        </div>
+      </div>
+
+      <div class="armor-grid" id="armor-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HEROES ========== -->
+  <section class="section" id="heroes" style="background:var(--charcoal)">
+    <div class="container">
+      <div class="section-title reveal">
+        <p class="eyebrow">Multiverse Index</p>
+        <h2 class="display display-md">SUPERHERO DATABASE</h2>
+        <p class="text-muted" style="margin-top:0.75rem;max-width:520px">
+          Core profiles from Marvel and DC. Expandable. Each entry includes origin, powers, known suits and connections.
+        </p>
+      </div>
+
+      <div class="search-box reveal" style="max-width:420px;margin-bottom:2rem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="global-search" placeholder="Search heroes..." autocomplete="off" />
+        <div class="suggest-box hidden" id="search-suggestions"></div>
+      </div>
+
+      <div class="char-grid" id="char-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="section" style="text-align:center">
+    <div class="container reveal">
+      <p class="eyebrow">System Ready</p>
+      <h2 class="display display-md" style="margin:0.75rem 0 1.5rem">BUILD YOUR OWN ARCHIVE</h2>
+      <p class="text-muted" style="max-width:480px;margin:0 auto 2rem">
+        Favorites, comparison and recent views are stored locally on your device. No account required.
+      </p>
+      <a href="#armors" class="btn btn-primary">Return to Armors</a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><span class="logo-mark"></span> HERO ARMORY</div>
+          <p>A cinematic fan-made database experience. Not affiliated with Marvel, DC, or any rights holders. For demonstration and educational design purposes.</p>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <a href="#home">Home</a>
+          <a href="#iron-man">Iron Man</a>
+          <a href="#armors">Armors</a>
+          <a href="#heroes">Heroes</a>
+        </div>
+        <div>
+          <h4>Experience</h4>
+          <a href="pages/iron-man.html">Hall of Armor</a>
+          <a href="#" id="open-scanner-footer" onclick="document.getElementById('open-scanner')?.click();return false;">Armor Scanner</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© HERO ARMORY — Design demonstration</span>
+        <span>Built with HTML · CSS · JS · GSAP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/armor.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+EOF

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character — HERO ARMORY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="nav scrolled">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo"><span class="logo-mark"></span> HERO ARMORY</a>
+      <div class="nav-actions">
+        <a href="../index.html#heroes" class="btn btn-ghost">All Heroes</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:7rem">
+    <div class="container" style="max-width:720px">
+      <p class="eyebrow">Character Profile</p>
+      <h1 class="display display-md" id="char-name">Loading...</h1>
+      <p class="text-muted" id="char-meta" style="margin:0.5rem 0 2rem"></p>
+      <div class="im-panel" id="char-body">
+        <p class="text-muted">Select a character from the main database.</p>
+      </div>
+      <div style="margin-top:2rem">
+        <a href="../index.html#heroes" class="btn btn-primary">Back to Database</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/database.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const char = (window.HERO_DB?.CHARACTERS || []).find(c => c.id === id);
+    if (char) {
+      document.getElementById('char-name').textContent = char.name;
+      document.getElementById('char-meta').textContent = `${char.realName || ''} · ${char.universe} · ${char.firstAppearance}`;
+      document.getElementById('char-body').innerHTML = `
+        <h3 style="color:var(--red);margin-bottom:1rem">ORIGIN</h3>
+        <p style="margin-bottom:1.25rem">${char.origin}</p>
+        <h3 style="color:var(--red);margin-bottom:0.5rem">POWERS</h3>
+        <p style="margin-bottom:1.25rem">${(char.powers||[]).join(' · ')}</p>
+        <h3 style="color:var(--red);margin-bottom:0.5rem">EQUIPMENT</h3>
+        <p style="margin-bottom:1.25rem">${(char.equipment||[]).join(' · ')}</p>
+        <h3 style="color:var(--red);margin-bottom:0.5rem">KNOWN SUITS</h3>
+        <p style="margin-bottom:1.25rem">${(char.suits||[]).join(' · ')}</p>
+        <h3 style="color:var(--red);margin-bottom:0.5rem">RELATED</h3>
+        <p>${(char.related||[]).join(' · ')}</p>
+      `;
+      document.title = char.name + ' — HERO ARMORY';
+    }
+  </script>
+</body>
+</html>
+EOF
